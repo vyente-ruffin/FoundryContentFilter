@@ -1,0 +1,31 @@
+<policies>
+    <inbound>
+        <base />
+        <!-- Extract caller identity from Entra token BEFORE swapping auth for MI -->
+        <set-variable name="callerUpn" value="@{
+            try {
+                var auth = context.Request.Headers.GetValueOrDefault("Authorization", "");
+                if (!auth.StartsWith("Bearer ")) { return "unknown"; }
+                var jwt = auth.Substring(7).AsJwt();
+                if (jwt == null) { return "invalid-token"; }
+                return jwt.Claims.GetValueOrDefault("upn",
+                       jwt.Claims.GetValueOrDefault("unique_name",
+                       jwt.Claims.GetValueOrDefault("appid", "unknown")));
+            } catch (Exception) { return "parse-error"; }
+        }" />
+        <set-header name="X-Caller-UPN" exists-action="override">
+            <value>@((string)context.Variables["callerUpn"])</value>
+        </set-header>
+        <authentication-managed-identity resource="https://cognitiveservices.azure.com" />
+        <set-header name="api-key" exists-action="delete" />
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

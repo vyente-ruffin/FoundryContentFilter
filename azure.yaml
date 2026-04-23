@@ -1,0 +1,6 @@
+name: content-safety-monitoring
+metadata:
+  template: content-safety-monitoring@1.0.0
+infra:
+  provider: terraform
+  path: infra-terraform

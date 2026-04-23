@@ -1,0 +1,40 @@
+*.png
+!docs/demo-screenshots/*.png
+*.yml
+.azure/
+bicep-test.json
+infra/main.json
+test-results.json
+.playwright-mcp/
+transcript.md
+parse_results.py
+# Temp JSON files (keep infra params)
+auth-patch.json
+blocked-results.json
+content-filter-policy.json
+deploy-paid.json
+diag-body.json
+diag-paid.json
+filter-paid.json
+logger.json
+ai-logger.json
+ai-logger-paid.json
+policy-body.json
+resource-update.json
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+crash.log
+
+# Local docs (not shared to GitHub)
+docs/
+
+# Internal / personal (don't share with customer)
+.claude/
+.github/
