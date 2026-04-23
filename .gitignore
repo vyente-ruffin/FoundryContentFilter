@@ -31,10 +31,3 @@ resource-update.json
 *.auto.tfvars
 *.auto.tfvars.json
 crash.log
-
-# Local docs (not shared to GitHub)
-docs/
-
-# Internal / personal (don't share with customer)
-.claude/
-.github/
